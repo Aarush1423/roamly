@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roamly — AI Travel Planner</title>
+<meta name="theme-color" content="#1d6b52">
+<meta name="description" content="Plan memorable trips with Roamly. Your itinerary, map links and budget in one place.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<style>
+:root{--ink:#18221f;--muted:#77817c;--paper:#f6f7f3;--card:#fff;--green:#1d6b52;--mint:#e4f1e9;--line:#e8ece7;--orange:#ef9b55;--shadow:0 12px 35px rgba(25,45,35,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}
+.app{max-width:1200px;margin:auto;padding:22px 28px 60px}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}.brand{font-weight:850;font-size:23px;letter-spacing:-1px}.brand span{color:var(--green)}.topright{display:flex;align-items:center;gap:12px}.avatar{background:#dcebe2;color:var(--green);width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:800}
+.hero{background:linear-gradient(110deg,rgba(12,35,28,.88),rgba(22,70,53,.52)),url('https://images.unsplash.com/photo-1539037116277-4db20889f2d4?auto=format&fit=crop&w=1800&q=85') center 48%/cover;border-radius:24px;color:white;padding:30px 34px;min-height:235px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:var(--shadow)}
+.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:1.8px;font-weight:800;opacity:.8}.hero h1{font-size:clamp(32px,5vw,49px);line-height:1.05;letter-spacing:-1.8px;margin:10px 0}.hero p{margin:0;color:#e6eee9}.trip-meta{display:flex;gap:22px;flex-wrap:wrap;margin-top:24px;font-size:13px}.trip-meta span{display:flex;gap:7px;align-items:center}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0 24px}.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}.stat small{color:var(--muted);display:block}.stat strong{font-size:22px;letter-spacing:-.5px}.stat em{font-style:normal;color:var(--green);font-size:12px;margin-left:5px}
+.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,.8fr);gap:20px;align-items:start}.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow)}.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.section-head h2{font-size:18px;margin:0;letter-spacing:-.4px}.sub{color:var(--muted);font-size:13px}.days{display:flex;gap:8px;overflow:auto;padding-bottom:5px;margin-bottom:18px}.daybtn{background:#f2f4f0;color:#5f6b64;border-radius:12px;padding:10px 13px;white-space:nowrap;text-align:left;min-width:105px}.daybtn b{display:block;font-size:13px}.daybtn small{font-size:11px}.daybtn.active{background:var(--green);color:#fff}.daytitle{font-size:21px;margin:0 0 3px}.daydesc{color:var(--muted);font-size:13px;margin-bottom:18px}
+.activity{display:grid;grid-template-columns:62px 1fr auto;gap:12px;padding:15px 0;border-top:1px solid var(--line);align-items:start}.time{font-size:12px;color:var(--muted);font-weight:750;padding-top:3px}.activity h3{margin:0 0 4px;font-size:15px}.activity p{margin:0;color:var(--muted);font-size:12px}.tag{display:inline-block;background:var(--mint);color:var(--green);font-size:10px;font-weight:800;padding:3px 7px;border-radius:20px;margin-top:8px}.activity.done h3{text-decoration:line-through;color:#8b958f}.activity.done .tick{background:var(--green);color:#fff}.actions{display:flex;gap:5px}.iconbtn{background:#f3f5f1;color:#627068;border-radius:9px;width:30px;height:30px;font-size:14px}.tick{border:1px solid #dce4dd;background:#fff;border-radius:9px;width:30px;height:30px;color:var(--green);font-weight:900}
+.primary{background:var(--green);color:#fff;border-radius:11px;padding:10px 14px;font-weight:750;font-size:13px}.secondary{background:#edf4ef;color:var(--green);border-radius:11px;padding:10px 13px;font-weight:750;font-size:13px}.mapbox{height:190px;border-radius:14px;background:linear-gradient(135deg,#e6eee6,#d8e8df);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px;margin:10px 0 12px;color:#335c49}.mapbox .pin{font-size:30px}.mapbox strong{margin:5px}.mapbox small{color:#61786b}.maplinks{display:flex;gap:8px;flex-wrap:wrap}.maplinks a{font-size:12px;color:var(--green);text-decoration:none;background:#edf4ef;padding:8px 10px;border-radius:9px;font-weight:700}
+.budgetrow{display:flex;justify-content:space-between;margin:12px 0;font-size:13px}.budgetrow span:first-child{color:var(--muted)}.bar{height:9px;background:#edf0eb;border-radius:20px;overflow:hidden}.bar>i{display:block;height:100%;background:var(--green);width:0;border-radius:20px}.tip{background:#fff7ed;border:1px solid #f7e4ce;border-radius:14px;padding:13px;margin-top:16px;font-size:12px;color:#81562e}
+.assistant{margin-top:20px}.chatbubble{background:#f2f6f2;border-radius:14px 14px 14px 4px;padding:13px;font-size:13px;color:#42544a}.chatinput{display:flex;gap:8px;margin-top:10px}.chatinput input{min-width:0;flex:1;border:1px solid var(--line);border-radius:10px;padding:10px 12px;outline:none}.chatanswer{font-size:12px;color:var(--muted);margin-top:9px;min-height:18px}
+.modal{position:fixed;inset:0;background:#10231dbb;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}.modal.show{display:flex}.dialog{background:white;border-radius:20px;padding:22px;width:min(440px,100%);box-shadow:0 25px 70px #0003}.dialog h2{margin:0 0 15px}.field{display:block;margin:12px 0}.field label{display:block;font-size:12px;font-weight:750;margin-bottom:5px;color:#56645b}.field input,.field select{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px}.dialogfoot{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+footer{text-align:center;color:#89928d;font-size:11px;margin-top:25px}
+@media(max-width:800px){.app{padding:15px}.layout{grid-template-columns:1fr}.hero{padding:24px;min-height:220px}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:18px}.activity{grid-template-columns:52px 1fr auto;gap:8px}.panel{padding:16px}}
+</style>
+</head>
+<body><div class="app">
+<header><div class="brand">✳ roam<span>ly</span></div><div class="topright"><span class="sub">Your travel workspace</span><div class="avatar">A</div></div></header>
+<section class="hero"><div><div class="eyebrow">Your next adventure · Family trip</div><h1>Madrid, Spain <span style="font-size:27px">🇪🇸</span></h1><p>Three days of football, festive streets and family discoveries.</p></div><div class="trip-meta"><span>📅 19–22 December 2026</span><span>👨‍👩‍👧‍👦 4 travellers</span><span>🏨 Novotel Madrid Center</span></div></section>
+<section class="stats"><div class="stat"><small>Trip duration</small><strong>3 nights</strong><em>4 days</em></div><div class="stat"><small>Travellers</small><strong>4 people</strong><em>Family</em></div><div class="stat"><small>Activity budget</small><strong id="totalSpend">€0</strong><em>estimated</em></div></section>
+<div class="layout"><main class="panel"><div class="section-head"><div><h2>Your itinerary</h2><div class="sub">Tap an activity to edit your plans</div></div><button class="primary" onclick="openModal()">＋ Add activity</button></div><div class="days" id="days"></div><h2 class="daytitle" id="dayTitle"></h2><div class="daydesc" id="dayDesc"></div><div id="activities"></div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px"><span class="sub" id="progress"></span><button class="secondary" onclick="resetDay()">Reset completion</button></div></main>
+<aside><section class="panel"><div class="section-head"><div><h2>Explore the map</h2><div class="sub">Open the day's places in Maps</div></div>📍</div><div class="mapbox"><div class="pin">🗺️</div><strong>Madrid trip map</strong><small>Open your itinerary locations in Google Maps</small></div><div class="maplinks"><a id="routeLink" target="_blank" rel="noopener">↗ Open daily route</a><a href="https://www.google.com/maps/search/?api=1&query=Novotel+Madrid+Center" target="_blank" rel="noopener">Hotel location ↗</a></div></section>
+<section class="panel" style="margin-top:16px"><div class="section-head"><div><h2>Budget tracker</h2><div class="sub">Illustrative activity estimates · EUR</div></div>💶</div><div class="budgetrow"><span>Estimated total</span><strong id="budgetTotal">€0</strong></div><div class="bar"><i id="budgetBar"></i></div><div class="budgetrow"><span>Target budget</span><strong>€400</strong></div><div class="budgetrow"><span>Per traveller</span><strong id="perPerson">€0</strong></div><div class="tip">💡 Estimates are placeholders. Check official prices and availability before booking. Hotel, flights and meals are not included.</div></section>
+<section class="panel assistant"><div class="section-head"><div><h2>Trip assistant</h2><div class="sub">Quick planning helper · demo mode</div></div>✦</div><div class="chatbubble">Hi! I can help you think through your Madrid schedule. Try asking about football, rainy-day alternatives or family-friendly activities.</div><div class="chatinput"><input id="question" placeholder="Ask about your trip…"><button class="primary" onclick="ask()">Ask</button></div><div class="chatanswer" id="answer">This prototype uses sample guidance, not a live AI connection.</div></section></aside></div>
+<footer>Roamly prototype · Plans and prices are illustrative. Confirm schedules, tickets and opening hours with official providers.</footer>
+</div>
+<div class="modal" id="modal"><div class="dialog"><h2 id="modalTitle">Add activity</h2><div class="field"><label>Activity name</label><input id="fName" placeholder="e.g. Visit a museum"></div><div class="field"><label>Time</label><input id="fTime" placeholder="e.g. 15:00"></div><div class="field"><label>Location</label><input id="fPlace" placeholder="Place or address"></div><div class="field"><label>Notes</label><input id="fNotes" placeholder="What will you do?"></div><div class="field"><label>Estimated cost for all 4 (€)</label><input id="fCost" type="number" min="0" value="0"></div><div class="dialogfoot"><button class="secondary" onclick="closeModal()">Cancel</button><button class="primary" onclick="saveActivity()">Save activity</button></div></div></div>
+<script>
+const initial=[
+{date:"Sat · 19 Dec",title:"Arrival & the Bernabéu",desc:"A gentle first day with a big football highlight. Check tour times and access before travelling.",items:[
+["11:00","Arrive at Novotel Madrid Center","Novotel Madrid Center","Leave luggage and confirm check-in arrangements.",0,"Hotel"],
+["12:00","Family lunch nearby","Salamanca, Madrid","Choose a relaxed restaurant close to the hotel.",55,"Food"],
+["13:30","Bernabéu stadium tour","Santiago Bernabéu Stadium","Explore the Real Madrid museum and stadium areas available on the day. Book an official tour in advance.",148,"Football"],
+["15:30","Real Madrid official shop","Santiago Bernabéu","Browse shirts and souvenirs; allow time for the shop.",0,"Shopping"],
+["19:00","Gran Vía Christmas lights","Gran Vía, Madrid","Enjoy the festive streets and take family photos.",0,"Sightseeing"],
+["20:30","Dinner","Gran Vía, Madrid","Find a family-friendly place for dinner.",65,"Food"]]},
+{date:"Sun · 20 Dec",title:"A taste of Spanish football",desc:"A possible match day. Fixture and kickoff are subject to confirmation by the league and club.",items:[
+["09:00","Breakfast","Novotel Madrid Center","Have breakfast and check the match-day arrangements.",35,"Food"],
+["11:30","Head towards Vallecas","Estadio de Vallecas","Allow extra time for public transport and entry checks.",0,"Transport"],
+["14:00","Rayo Vallecano vs Málaga · planned","Estadio de Vallecas","Fixture listed for this date, but verify kickoff, ticket release and final confirmation with the clubs before making plans.",120,"Football"],
+["17:00","Return to central Madrid","Madrid","Travel back and take a break at the hotel if needed.",0,"Transport"],
+["18:00","Plaza Mayor Christmas market","Plaza Mayor, Madrid","Browse festive stalls and enjoy the atmosphere.",20,"Sightseeing"],
+["20:00","Family dinner","Madrid city centre","Try a local restaurant. Check menus for everyone's dietary needs.",70,"Food"]]},
+{date:"Mon · 21 Dec",title:"Royal Madrid & Christmas",desc:"A day of classic Madrid sights, with time for lunch and exploring at a comfortable pace.",items:[
+["09:00","Breakfast","Novotel Madrid Center","Start the day together.",35,"Food"],
+["10:00","Royal Palace of Madrid","Royal Palace, Madrid","Check official opening times and book entry if needed.",60,"Culture"],
+["11:45","Almudena Cathedral","Almudena Cathedral, Madrid","Visit this landmark beside the palace.",0,"Culture"],
+["12:45","Lunch","Madrid city centre","Take a proper lunch break.",65,"Food"],
+["14:00","Plaza Mayor","Plaza Mayor, Madrid","Explore the square and nearby streets.",0,"Sightseeing"],
+["15:00","Puerta del Sol","Puerta del Sol, Madrid","See one of Madrid's best-known central squares.",0,"Sightseeing"],
+["16:00","Gran Vía shopping","Gran Vía, Madrid","Browse shops and enjoy the city centre.",0,"Shopping"],
+["19:30","Dinner","Madrid city centre","Choose somewhere convenient for the family.",70,"Food"]]},
+{date:"Tue · 22 Dec",title:"A relaxed final morning",desc:"Keep the final day flexible and leave enough time for your onward journey.",items:[
+["08:30","Breakfast & pack","Novotel Madrid Center","Check luggage, checkout time and transport to your next destination.",30,"Hotel"],
+["09:30","Retiro Park walk","Parque del Retiro, Madrid","Enjoy a short walk if weather and timing allow.",0,"Outdoors"],
+["11:00","Return to hotel","Novotel Madrid Center","Collect luggage and check departure arrangements.",0,"Hotel"],
+["12:00","Early lunch","Near hotel","Keep lunch simple and leave a comfortable transfer buffer.",50,"Food"],
+["13:00","Depart for next destination","Madrid","Adjust this time to your actual airport or station transfer. 15:00 is your stated hotel departure time, not necessarily your flight time.",0,"Transport"]]}
+];
+let trip=JSON.parse(localStorage.getItem("roamlyTrip")||"null")||initial.map(d=>({...d,items:d.items.map((a,i)=>({id:d.date+i,time:a[0],name:a[1],place:a[2],notes:a[3],cost:a[4],tag:a[5],done:false}))}));
+let active=0,editing=null;
+function persist(){localStorage.setItem("roamlyTrip",JSON.stringify(trip));}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function render(){
+ document.getElementById("days").innerHTML=trip.map((d,i)=>`<button class="daybtn ${i===active?'active':''}" onclick="active=${i};render()"><b>${d.date.split(" · ")[0]}</b><small>${d.date.split(" · ")[1]}</small></button>`).join("");
+ const d=trip[active];document.getElementById("dayTitle").textContent=d.title;document.getElementById("dayDesc").textContent=d.desc;
+ document.getElementById("activities").innerHTML=d.items.map(a=>`<div class="activity ${a.done?'done':''}"><div class="time">${esc(a.time)}</div><div><h3>${esc(a.name)}</h3><p>📍 ${esc(a.place)} · ${esc(a.notes)}</p><span class="tag">${esc(a.tag)} · ${a.cost?`€${a.cost} group estimate`:"No cost entered"}</span></div><div class="actions"><button class="tick" title="Mark complete" onclick="toggleDone('${a.id}')">${a.done?'✓':'○'}</button><button class="iconbtn" title="Edit" onclick="editActivity('${a.id}')">✎</button><button class="iconbtn" title="Delete" onclick="deleteActivity('${a.id}')">×</button></div></div>`).join("");
+ const done=d.items.filter(a=>a.done).length;document.getElementById("progress").textContent=`${done} of ${d.items.length} activities completed`;
+ const total=trip.reduce((s,d)=>s+d.items.reduce((t,a)=>t+(Number(a.cost)||0),0),0);
+ document.getElementById("totalSpend").textContent="€"+total;document.getElementById("budgetTotal").textContent="€"+total;document.getElementById("perPerson").textContent="€"+Math.round(total/4);
+ document.getElementById("budgetBar").style.width=Math.min(100,total/400*100)+"%";
+ const places=d.items.map(a=>a.place).filter(Boolean);const dest=encodeURIComponent(places.join(" to "));document.getElementById("routeLink").href="https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(places.at(-1)||"Madrid")+"&waypoints="+encodeURIComponent(places.slice(0,-1).join("|"));
+}
+function toggleDone(id){const a=trip[active].items.find(x=>x.id===id);a.done=!a.done;persist();render();}
+function deleteActivity(id){if(confirm("Remove this activity from your itinerary?")){trip[active].items=trip[active].items.filter(x=>x.id!==id);persist();render();}}
+function openModal(){editing=null;document.getElementById("modalTitle").textContent="Add activity";["fName","fTime","fPlace","fNotes"].forEach(id=>document.getElementById(id).value="");document.getElementById("fCost").value=0;document.getElementById("modal").classList.add("show");}
+function editActivity(id){const a=trip[active].items.find(x=>x.id===id);editing=id;document.getElementById("modalTitle").textContent="Edit activity";document.getElementById("fName").value=a.name;document.getElementById("fTime").value=a.time;document.getElementById("fPlace").value=a.place;document.getElementById("fNotes").value=a.notes;document.getElementById("fCost").value=a.cost;document.getElementById("modal").classList.add("show");}
+function closeModal(){document.getElementById("modal").classList.remove("show");}
+function saveActivity(){const name=document.getElementById("fName").value.trim();if(!name){alert("Please enter an activity name.");return;}const values={name,time:document.getElementById("fTime").value||"Time TBD",place:document.getElementById("fPlace").value||"Madrid",notes:document.getElementById("fNotes").value,cost:Math.max(0,Number(document.getElementById("fCost").value)||0),tag:"Custom"};if(editing){Object.assign(trip[active].items.find(x=>x.id===editing),values);}else{trip[active].items.push({id:"custom"+Date.now(),...values,done:false});trip[active].items.sort((a,b)=>a.time.localeCompare(b.time));}persist();closeModal();render();}
+function resetDay(){trip[active].items.forEach(a=>a.done=false);persist();render();}
+function ask(){const q=document.getElementById("question").value.trim();if(!q)return;let ans="I’m a demo assistant, so I can’t check live information yet. For this trip, verify current opening hours, match details and ticket availability on official websites. ";if(/football|match|rayo|real madrid|bernab[eé]u/i.test(q))ans="Football idea: prioritise the Bernabéu tour, and check the Rayo Vallecano fixture directly with the club before buying tickets. The match listing can change.";else if(/rain|weather/i.test(q))ans="Rainy-day idea: consider the Royal Palace, the Bernabéu museum/tour if operating, or an indoor museum. Check opening times before setting off.";else if(/near|nearby|hotel/i.test(q))ans="To avoid unnecessary travel, start with activities near Novotel Madrid Center and group central sights together. Use the map links to check live routes.";else if(/budget|cost|price/i.test(q))ans="Your current sample activity estimates are shown in the budget tracker. Replace them with confirmed ticket prices and your actual spending.";document.getElementById("answer").textContent=ans;}
+document.getElementById("question").addEventListener("keydown",e=>{if(e.key==="Enter")ask()});
+render();
+</script><script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(err => console.log("Offline support unavailable", err));
+  });
+}
+</script>
+</body></html>
